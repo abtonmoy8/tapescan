@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="ts-build" content="20261225q">
+<meta name="referrer" content="no-referrer">
+<title>TapeScan Red Packets</title>
+<link rel="icon" href="/assets/logo.webp">
+<style>
+:root {
+  --cream: #F8F4EE;
+  --ivory: #FBF9F5;
+  --deep-red: #8B1E2D;
+  --red: #A52A3A;
+  --gold: #C9A96A;
+  --gold-light: #E8D5A3;
+  --text: #2C2416;
+  --text-soft: #5C5346;
+  --border: #E6DFD4;
+  --shadow: 0 4px 20px rgba(44,36,22,0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .serif { font-family: Georgia, 'Times New Roman', serif; font-weight: 600; }
+.container { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 768px) { .container { max-width: 720px; } }
+header {
+  background: var(--ivory);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: inherit;
+}
+.brand img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+.brand-text { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.brand-text span { color: var(--deep-red); }
+nav { display: flex; gap: 24px; align-items: center; }
+nav a { color: var(--text-soft); text-decoration: none; font-size: 14px; font-weight: 500; }
+nav a:hover { color: var(--text); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 24px; border-radius: 999px; border: none;
+  font-weight: 600; font-size: 15px; cursor: pointer;
+  transition: all 0.15s ease; text-decoration: none;
+}
+.btn-primary { background: var(--deep-red); color: #fff; }
+.btn-primary:hover { background: #6F1824; }
+.btn-outline {
+  background: #fff; color: var(--text); border: 1px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--gold); }
+.btn-gold { background: var(--gold); color: #fff; }
+.user-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid var(--border);
+  padding: 6px 12px 6px 6px; border-radius: 999px; font-size: 14px;
+}
+.user-chip img { width: 28px; height: 28px; border-radius: 50%; }
+.hero {
+  padding: 64px 0 48px; text-align: center;
+}
+.hero h1 {
+  font-size: 42px; line-height: 1.15; margin-bottom: 12px;
+  color: var(--text);
+}
+.hero p { font-size: 18px; color: var(--text-soft); margin-bottom: 28px; }
+.trust { font-size: 13px; color: var(--text-soft); margin-top: 16px; letter-spacing: 0.02em; }
+.screen { display: none; padding: 32px 0 64px; }
+.screen.active { display: block; }
+.card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px; box-shadow: var(--shadow);
+}
+.form-group { margin-bottom: 20px; }
+label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--text); }
+input[type="text"], input[type="email"], input[type="number"], input[type="password"], textarea {
+  width: 100%; padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: 12px; font-size: 16px; background: var(--ivory);
+  font-family: inherit;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+.stepper {
+  display: flex; align-items: center; gap: 12px;
+}
+.stepper button {
+  width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; font-size: 20px; cursor: pointer;
+}
+.stepper input { width: 80px; text-align: center; }
+.type-cards { display: grid; gap: 12px; }
+.type-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  cursor: pointer; background: #fff; transition: border 0.15s;
+}
+.type-card.selected { border-color: var(--deep-red); background: #FDF8F8; }
+.type-card h4 { font-size: 16px; margin-bottom: 4px; }
+.type-card p { font-size: 14px; color: var(--text-soft); }
+.covers {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+.cover-opt {
+  aspect-ratio: 9/14; border-radius: 10px; overflow: hidden;
+  border: 2px solid transparent; cursor: pointer; position: relative;
+}
+.cover-opt.selected { border-color: var(--deep-red); }
+.cover-opt img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cover-opt .clabel { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; font-size:11px; color:#fff; text-align:center; background:linear-gradient(transparent,rgba(0,0,0,.55)); }
+.cover-opt .check {
+  position: absolute; top: 6px; right: 6px;
+  width: 20px; height: 20px; background: var(--deep-red);
+  border-radius: 50%; display: none; align-items: center; justify-content: center;
+}
+.cover-opt.selected .check { display: flex; }
+.cover-opt .check::after {
+  content: ''; width: 6px; height: 10px; border: solid #fff;
+  border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -2px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip {
+  padding: 8px 14px; background: #fff; border: 1px solid var(--border);
+  border-radius: 999px; font-size: 13px; cursor: pointer;
+}
+.chip:hover { border-color: var(--gold); }
+.qr-wrap { text-align: center; margin: 20px 0; }
+.qr-wrap canvas { border: 1px solid var(--border); border-radius: 12px; }
+.addr-box {
+  background: var(--ivory); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; font-family: ui-monospace, monospace;
+  font-size: 13px; word-break: break-all; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.copy-btn {
+  background: none; border: none; color: var(--deep-red); font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+}
+.share-box {
+  background: var(--ivory); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; margin: 16px 0;
+}
+.claim-cover {
+  width: 100%; max-width: 320px; border-radius: 16px; margin: 0 auto 20px;
+  display: block; box-shadow: var(--shadow);
+}
+.my-list { display: grid; gap: 12px; }
+.packet-item {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+}
+.packet-item h4 { margin-bottom: 6px; }
+.status { font-size: 13px; color: var(--text-soft); }
+.status.expired { color: #8B1E2D; }
+.footer {
+  border-top: 1px solid var(--border); padding: 40px 0; margin-top: 40px;
+  text-align: center; color: var(--text-soft); font-size: 14px;
+}
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--text); color: #fff; padding: 12px 20px;
+  border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s; z-index: 1000;
+}
+.toast.show { opacity: 1; }
+.section { padding: 48px 0; }
+.section h2 { font-size: 32px; text-align: center; margin-bottom: 32px; }
+.steps { display: grid; gap: 24px; }
+@media (min-width: 600px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.step { text-align: center; }
+.step-num {
+  width: 40px; height: 40px; background: var(--deep-red); color: #fff;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px; font-weight: 600;
+}
+.faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+.faq-item summary { cursor: pointer; font-weight: 500; }
+.divider {
+  display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--text-soft); font-size: 14px;
+}
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.note { font-size: 13px; color: var(--text-soft); margin-top: 12px; }
+html,body{width:100%;overflow-x:clip}
+img{max-width:100%}
+.btn:disabled{opacity:.55;cursor:wait}
+.warn{background:#FDF3E7;border:1px solid #EAD9B8;color:#6B5320;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:14px;text-align:left}
+.good{background:#EFF7EE;border:1px solid #CBE3C8;color:#2F5D2A;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+@media (max-width:640px){
+  nav{gap:10px}
+  nav a{display:none}
+  .brand-text{font-size:15px}
+  .brand-text span{display:block;font-size:10px;letter-spacing:.14em}
+  .hero{padding:44px 0 36px}
+  .hero h1{font-size:34px}
+  .card{padding:20px}
+  .covers{gap:6px}
+  .container{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand" onclick="showScreen(currentUser?'scrCreate':'scrSignin'); return false;">
+      <img src="/assets/logo.webp" alt="TapeScan">
+      <div class="brand-text">TapeScan <span>RED PACKETS</span></div>
+    </a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <button id="signinBtn" class="btn btn-outline" style="padding:8px 16px;font-size:14px;">Sign in</button>
+      <div id="userChip" class="user-chip" style="display:none;">
+        <span id="userName">Account</span>
+        <button id="logoutBtn" style="background:none;border:none;color:var(--deep-red);cursor:pointer;font-size:13px;">Logout</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="hero" class="screen">
+    <div class="container hero">
+      <h1>Send a red packet.<br>Friends claim free.</h1>
+      <p>Share any BNB Chain coin as equal packets. Claimers pay nothing.</p>
+      <button class="btn btn-primary" onclick="goCreate()">Send a Red Packet</button>
+      <div class="trust">Free claim · No gas for claimer · 7-day expiry</div>
+    </div>
+  </section>
+
+  <!-- Sign in -->
+  <section id="scrSignin" class="screen active">
+    <div class="container">
+      <div class="card" style="max-width:400px;margin:0 auto;text-align:center;">
+        <img src="/assets/logo.webp" alt="" style="width:64px;height:64px;border-radius:12px;margin-bottom:16px;">
+        <h2 style="font-size:28px;margin-bottom:8px;">Sign in or create an account</h2>
+        <p class="note" style="margin-bottom:24px;">Claiming needs no sign-in.</p>
+        <button id="googleBtn" class="btn btn-outline" style="width:100%;margin-bottom:16px;"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="margin-right:10px;flex:none"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+        <p id="googleNote" class="note" style="display:none;margin:-8px 0 8px;">Google setup pending — use email code.</p>
+        <p id="safeBanner" class="warn" style="display:none;">Safe mode — creation is not switched on yet.</p>
+        <div class="divider">or</div>
+        <button id="emailBtn" class="btn btn-outline" style="width:100%;">Continue with Email</button>
+        <div id="emailBox" style="display:none;margin-top:20px;">
+          <input type="email" id="emailIn" placeholder="Email address" autocomplete="email" inputmode="email">
+          <button id="otpSendBtn" class="btn btn-primary" style="width:100%;margin-top:12px;">Send code</button>
+        </div>
+        <div id="otpBox" style="display:none;margin-top:20px;">
+          <input type="text" id="otpIn" placeholder="6-digit code" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+          <button id="otpVerifyBtn" class="btn btn-primary" style="width:100%;margin-top:12px;">Verify</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Create -->
+  <section id="scrCreate" class="screen">
+    <div class="container">
+      <div class="card">
+        <h2 style="font-size:28px;margin-bottom:24px;">Create red packet</h2>
+        <div class="form-group">
+          <label>Number of packets</label>
+          <div class="stepper">
+            <button id="cntMinus">−</button>
+            <input type="number" id="cntIn" value="10" min="1" max="100">
+            <button id="cntPlus">+</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Packet type</label>
+          <div class="type-cards">
+            <div id="typeRegular" class="type-card selected">
+              <h4>Regular</h4>
+              <p>Anyone with the link can claim</p>
+            </div>
+            <div id="typePassword" class="type-card">
+              <h4>Password</h4>
+              <p>Claim needs your password too</p>
+            </div>
+          </div>
+          <div id="pwBox" style="display:none;margin-top:12px;">
+            <input type="password" id="pwIn" placeholder="Set a password" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Cover</label>
+          <div class="covers">
+                        <div class="cover-opt selected" data-cover="tonmoy"><img src="/assets/cover-tonmoy.webp" alt="@abtonmoy00" loading="lazy"><span class="clabel">@abtonmoy00</span><div class="check"></div></div>
+            <div class="cover-opt" data-cover="tapeai"><img src="/assets/cover-tapeai.webp" alt="TapeAI" loading="lazy"><span class="clabel">TapeAI</span><div class="check"></div></div>
+            <div class="cover-opt" data-cover="bem"><img src="/assets/cover-bem.webp" alt="BEM" loading="lazy"><span class="clabel">BEM</span><div class="check"></div></div>
+            <div class="cover-opt" data-cover="beauty"><img src="/assets/cover-beauty.webp" alt="美女" loading="lazy"><span class="clabel">美女</span><div class="check"></div></div>
+            <div class="cover-opt" data-cover="handsome"><img src="/assets/cover-handsome.webp" alt="帅哥" loading="lazy"><span class="clabel">帅哥</span><div class="check"></div></div>
+            <div class="cover-opt" data-cover="rabbit"><img src="/assets/cover-rabbit.webp" alt="兔子" loading="lazy"><span class="clabel">兔子</span><div class="check"></div></div>
+            <div class="cover-opt" data-cover="koi"><img src="/assets/cover-koi.webp" alt="锦鲤" loading="lazy"><span class="clabel">锦鲤</span><div class="check"></div></div>
+            <div class="cover-opt" data-cover="panda"><img src="/assets/cover-panda.webp" alt="熊猫" loading="lazy"><span class="clabel">熊猫</span><div class="check"></div></div>
+            <div class="cover-opt" data-cover="cat"><img src="/assets/cover-cat.webp" alt="猫猫" loading="lazy"><span class="clabel">猫猫</span><div class="check"></div></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Greeting</label>
+          <input type="text" id="greetIn" placeholder="Best wishes!">
+          <div class="chips">
+            <span class="chip" data-g="Best wishes!">Best wishes!</span>
+            <span class="chip" data-g="恭喜发财，大吉大利">恭喜发财，大吉大利</span>
+            <span class="chip" data-g="Merry Christmas!">Merry Christmas!</span>
+            <span class="chip" data-g="Good luck, builder!">Good luck, builder!</span>
+          </div>
+        </div>
+        <button id="createBtn" class="btn btn-primary" style="width:100%;">Next: add coin</button>
+        <button id="myBtn1" class="btn btn-outline" style="width:100%;margin-top:12px;">My packets</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fund -->
+  <section id="scrFund" class="screen">
+    <div class="container">
+      <div class="card">
+        <h2 style="font-size:28px;margin-bottom:8px;">Fund the packet</h2>
+        <p class="note">Send any BNB Chain coin, any amount, to this address. Then tap Verify.</p>
+        <div class="qr-wrap"><canvas id="qrCanvas" width="200" height="200"></canvas></div>
+        <div class="addr-box">
+          <span id="fundAddr"></span>
+          <button id="copyAddrBtn" class="copy-btn">Copy</button>
+        </div>
+        <div class="form-group" style="margin-top:20px;">
+          <label>Token contract (optional fallback)</label>
+          <input type="text" id="tokenIn" placeholder="0x...">
+        </div>
+        <div id="fundNote"></div>
+        <p class="warn">BNB Chain only. Coins sent on another chain cannot be recovered. A tiny part stays for claim gas when you send BNB.</p>
+        <button id="verifyBtn" class="btn btn-primary" style="width:100%;margin-top:16px;">I have sent it — verify</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Share -->
+  <section id="scrShare" class="screen">
+    <div class="container">
+      <div class="card">
+        <h2 style="font-size:28px;margin-bottom:8px;">Share the link</h2>
+        <p id="shareSub" class="note"></p>
+        <div class="share-box">
+          <div id="shareLinkBox" style="word-break:break-all;font-family:monospace;font-size:14px;margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;">
+            <button id="copyLinkBtn" class="btn btn-outline" style="flex:1;">Copy</button>
+            <button id="nativeShareBtn" class="btn btn-outline" style="flex:1;">Share</button>
+          </div>
+        </div>
+        <p class="note">The link contains the secret. Share only with people who should claim.</p>
+        <button id="againBtn" class="btn btn-primary" style="width:100%;margin-top:16px;">Create another</button>
+        <button id="myBtn2" class="btn btn-outline" style="width:100%;margin-top:12px;">My packets</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Claim -->
+  <section id="scrClaim" class="screen">
+    <div class="container">
+      <div class="card" style="text-align:center;">
+        <img id="claimCover" class="claim-cover" alt="" style="display:none;">
+        <h2 id="claimTitle" style="font-size:28px;margin-bottom:8px;"></h2>
+        <p id="claimSub" class="note"></p>
+        <p id="claimAmt" style="font-size:18px;margin:12px 0;font-weight:600;"></p>
+        <input type="text" id="claimAddr" placeholder="Your BNB Chain address" style="margin:12px 0;">
+        <div id="claimPwBox" style="display:none;">
+          <input type="password" id="claimPw" placeholder="Password" autocomplete="off">
+        </div>
+        <button id="claimBtn" class="btn btn-primary" style="width:100%;margin-top:12px;">Claim</button>
+        <p id="claimNote" class="note">Free — no gas, no sign-in.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- My packets -->
+  <section id="scrMy" class="screen">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="font-size:28px;">My packets</h2>
+        <button id="backCreateBtn" class="btn btn-outline" style="padding:8px 16px;">New</button>
+      </div>
+      <div id="myList" class="my-list"></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Create</h3>
+          <p>Choose count, cover, and greeting. Get a unique fund address.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Fund</h3>
+          <p>Send any BNB Chain coin to the address. Verify once funded.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Share & Claim</h3>
+          <p>Share the secret link. Friends claim free with equal split.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section" style="background:var(--ivory);">
+    <div class="container">
+      <h2>Features</h2>
+      <div style="display:grid;gap:16px;max-width:480px;margin:0 auto;">
+        <div class="card"><strong>Equal split</strong><br>Last claim gets the remainder. Same address cannot claim twice.</div>
+        <div class="card"><strong>7-day expiry</strong><br>Unclaimed packets can be refunded by the owner after expiry.</div>
+        <div class="card"><strong>Any coin</strong><br>Send any BNB Chain token. No preset list required.</div>
+        <div class="card"><strong>No gas for claimers</strong><br>Claims are free. Only the creator funds the packet.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <h2>FAQ</h2>
+      <details class="faq-item"><summary>What chains are supported?</summary><p>BNB Chain only. Any token on BNB Chain can be sent.</p></div>
+      <details class="faq-item"><summary>Do claimers need an account?</summary><p>No. Claiming requires only a BNB Chain address and the share link.</p></div>
+      <details class="faq-item"><summary>What happens after 7 days?</summary><p>The owner can refund any remaining balance. Unclaimed packets expire.</p></div>
+      <details class="faq-item"><summary>Is the share link secret?</summary><p>Yes. The secret lives only in the URL fragment. Never share the link publicly if you want to control who claims.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <img src="/assets/logo.webp" alt="" style="width:32px;height:32px;border-radius:6px;margin-bottom:8px;">
+    <div>TapeScan Red Packets</div>
+    <div style="margin-top:8px;font-size:13px;">Equal split · 7-day expiry · Owner refund</div>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const COVERS = {
+  tonmoy: "/assets/cover-tonmoy.webp",
+  tapeai: "/assets/cover-tapeai.webp",
+  bem: "/assets/cover-bem.webp",
+  beauty: "/assets/cover-beauty.webp",
+  handsome: "/assets/cover-handsome.webp",
+  rabbit: "/assets/cover-rabbit.webp",
+  koi: "/assets/cover-koi.webp",
+  panda: "/assets/cover-panda.webp",
+  cat: "/assets/cover-cat.webp",
+  crimson: "/assets/l-cover-crimson.jpg",
+  midnight: "/assets/l-cover-midnight.jpg",
+  jade: "/assets/l-cover-jade.jpg",
+  royal: "/assets/l-cover-royal.jpg",
+  onyx: "/assets/l-cover-onyx.jpg"
+};
+
+let currentUser = null;
+let currentPacket = null;
+let selectedCover = 'tonmoy';
+let packetType = 'regular';
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id === 'hero' ? 'hero' : id);
+  if (el) el.classList.add('active');
+  if (id !== 'hero') window.scrollTo(0,0);
+}
+
+const BUILD = '20261225q';
+let config = { google: false, email: true, create: false };
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function busy(btn,on,label){btn.disabled=on;if(label)btn.textContent=label}
+async function copyText(t,msg){
+  try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}
+  catch{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(msg||'Copied')}
+}
+async function api(path, body, timeout) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout || 20000);
+  try {
+    const res = await fetch(path, {
+      method: body ? 'POST' : 'GET',
+      credentials: 'same-origin',
+      headers: body ? { 'Content-Type': 'application/json' } : {},
+      body: body ? JSON.stringify(body) : undefined,
+      signal: ctrl.signal
+    });
+    const data = await res.json().catch(() => ({ ok:false, error:'Server slow — retry.' }));
+    if (!res.ok || data.ok === false) throw new Error(data.error || 'Something went wrong.');
+    return data;
+  } catch(e) {
+    throw new Error(e.name === 'AbortError' ? 'Server slow — retry.' : e.message);
+  } finally { clearTimeout(timer); }
+}
+
+async function checkAuth() {
+  try {
+    const d = await api('/api/rp/me');
+    const me = d.user;
+    if (me && me.email) {
+      currentUser = me;
+      document.getElementById('signinBtn').style.display = 'none';
+      document.getElementById('userChip').style.display = 'flex';
+      document.getElementById('userName').textContent = me.name || me.email;
+    } else {
+      currentUser = null;
+      document.getElementById('signinBtn').style.display = '';
+      document.getElementById('userChip').style.display = 'none';
+    }
+  } catch {
+    currentUser = null;
+  }
+}
+
+// --- QR (fixed version 4-M, byte mode; address fits) ---
+function qrDraw(canvas,text){
+  const EXP=new Array(512),LOG=new Array(256);let x=1;
+  for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d}
+  for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+  const gmul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+  function rsDivisor(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;
+    for(let i=0;i<deg;i++){for(let j=0;j<r.length;j++){r[j]=gmul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}root=gmul(root,2)}return r}
+  function rsRem(data,div){const r=new Array(div.length).fill(0);
+    for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=gmul(c,f))}return r}
+  const bytes=[...new TextEncoder().encode(text)];
+  const bits=[];const push=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+  push(4,4);push(bytes.length,8);bytes.forEach(b=>push(b,8));
+  const cap=64*8;push(0,Math.min(4,cap-bits.length));
+  while(bits.length%8)bits.push(0);
+  for(let p=0xec;bits.length<cap;p^=0xec^0x11)push(p,8);
+  const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(""),2));
+  const div=rsDivisor(18),blocks=[data.slice(0,32),data.slice(32,64)];
+  const ecc=blocks.map(b=>rsRem(b,div));
+  const all=[];for(let i=0;i<32;i++)all.push(blocks[0][i],blocks[1][i]);
+  for(let i=0;i<18;i++)all.push(ecc[0][i],ecc[1][i]);
+  const size=33,m=Array.from({length:size},()=>new Array(size).fill(null));
+  const set=(r,c,v)=>{if(r>=0&&r<size&&c>=0&&c<size)m[r][c]=v};
+  function finder(r0,c0){for(let dr=-1;dr<=7;dr++)for(let dc=-1;dc<=7;dc++){
+    const d=Math.max(Math.abs(dr-3),Math.abs(dc-3));set(r0+dr,c0+dc,d!==2&&d!==4)}}
+  finder(0,0);finder(0,size-7);finder(size-7,0);
+  for(let i=8;i<size-8;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++)
+    set(26+dr,26+dc,Math.max(Math.abs(dr),Math.abs(dc))!==1);
+  set(size-8,8,true);
+  for(let i=0;i<9;i++){if(m[8][i]===null)set(8,i,false);if(m[i][8]===null)set(i,8,false)}
+  for(let i=0;i<8;i++){if(m[8][size-1-i]===null)set(8,size-1-i,false);if(m[size-1-i][8]===null)set(size-1-i,8,false)}
+  let bi=0,up=true;
+  for(let right=size-1;right>=1;right-=2){
+    if(right===6)right=5;
+    for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){
+      const c=right-j,r=up?size-1-vert:vert;
+      if(m[r][c]!==null)continue;
+      let bit=false;
+      if(bi<all.length*8)bit=((all[bi>>3]>>>(7-(bi&7)))&1)===1;
+      bi++;
+      if((r+c)%2===0)bit=!bit;
+      m[r][c]=bit;
+    }
+    up=!up;
+  }
+  // format info: EC M (00), mask 0
+  let fmt=0;{let d=0;let rem=d;for(let i=0;i<10;i++)rem=(rem<<1)^(((rem>>>9)&1)?0x537:0);
+    fmt=((d<<10)|rem)^0x5412}
+  const fbit=i=>((fmt>>>i)&1)===1;
+  for(let i=0;i<=5;i++)set(i,8,fbit(i));
+  set(7,8,fbit(6));set(8,8,fbit(7));set(8,7,fbit(8));
+  for(let i=9;i<15;i++)set(8,14-i,fbit(i));
+  for(let i=0;i<8;i++)set(8,size-1-i,fbit(i));
+  for(let i=8;i<15;i++)set(size-15+i,8,fbit(i));
+  set(size-8,8,true);
+  const ctx=canvas.getContext("2d"),quiet=4,scale=canvas.width/(size+quiet*2);
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#211812";
+  for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(m[r][c])
+    ctx.fillRect((c+quiet)*scale,(r+quiet)*scale,Math.ceil(scale),Math.ceil(scale));
+}
+
+function goCreate() {
+  if (!currentUser) {
+    showScreen('scrSignin');
+  } else {
+    showScreen('scrCreate');
+  }
+}
+
+// Auth
+document.getElementById('signinBtn').onclick = () => showScreen('scrSignin');
+document.getElementById('googleBtn').onclick = () => { if (config.google) location.href = '/api/auth/google'; else toast('Google setup pending — use email code'); };
+document.getElementById('emailBtn').onclick = () => {
+  document.getElementById('emailBox').style.display = 'block';
+  document.getElementById('emailBtn').style.display = 'none';
+};
+document.getElementById('otpSendBtn').onclick = async () => {
+  const email = document.getElementById('emailIn').value.trim();
+  if (!email) return toast('Enter an email');
+  try {
+    await api('/api/auth/otp/send', { email });
+    document.getElementById('emailBox').style.display = 'none';
+    document.getElementById('otpBox').style.display = 'block';
+    toast('Code sent');
+  } catch (e) { toast(e.message); }
+};
+document.getElementById('otpVerifyBtn').onclick = async () => {
+  const email = document.getElementById('emailIn').value.trim();
+  const code = document.getElementById('otpIn').value.trim();
+  try {
+    const d = await api('/api/auth/otp/verify', { email, code }); currentUser = d.user;
+    await checkAuth();
+    showScreen('scrCreate');
+    toast('Signed in');
+  } catch (e) { toast(e.message); }
+};
+document.getElementById('logoutBtn').onclick = async () => {
+  try {
+    await api('/api/rp/logout', {});
+    currentUser = null;
+    await checkAuth();
+    showScreen('scrSignin');
+    toast('Signed out');
+  } catch (e) { toast(e.message); }
+};
+
+// Create logic
+document.getElementById('cntMinus').onclick = () => {
+  const i = document.getElementById('cntIn');
+  i.value = Math.max(1, (parseInt(i.value,10)||1) - 1);
+};
+document.getElementById('cntPlus').onclick = () => {
+  const i = document.getElementById('cntIn');
+  i.value = Math.min(100, (parseInt(i.value,10)||1) + 1);
+};
+document.getElementById('typeRegular').onclick = () => {
+  packetType = 'regular';
+  document.getElementById('typeRegular').classList.add('selected');
+  document.getElementById('typePassword').classList.remove('selected');
+  document.getElementById('pwBox').style.display = 'none';
+};
+document.getElementById('typePassword').onclick = () => {
+  packetType = 'password';
+  document.getElementById('typePassword').classList.add('selected');
+  document.getElementById('typeRegular').classList.remove('selected');
+  document.getElementById('pwBox').style.display = 'block';
+};
+document.querySelectorAll('.cover-opt').forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll('.cover-opt').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedCover = el.dataset.cover;
+  };
+});
+document.querySelectorAll('.chip').forEach(c => {
+  c.onclick = () => document.getElementById('greetIn').value = c.dataset.g;
+});
+document.getElementById('createBtn').onclick = async () => {
+  if (!config.create) return toast('Safe mode — creation not switched on yet');
+  const count = Math.max(1, Math.min(100, parseInt(document.getElementById('cntIn').value,10) || 1));
+  const greeting = document.getElementById('greetIn').value.trim();
+  const password = document.getElementById('pwIn').value;
+  if (packetType === 'password' && !password) return toast('Set a password');
+  const btn = document.getElementById('createBtn');
+  busy(btn, true, 'Creating…');
+  try {
+    const d = await api('/api/rp/create', { count, type: packetType, password, cover: selectedCover, greeting });
+    currentPacket = { ...d.packet, shareLink: d.shareLink };
+    document.getElementById('fundAddr').textContent = currentPacket.address;
+    qrDraw(document.getElementById('qrCanvas'), currentPacket.address);
+    document.getElementById('fundNote').innerHTML = '';
+    showScreen('scrFund');
+  } catch (e) { toast(e.message); } finally { busy(btn, false, 'Next: add coin'); }
+};
+document.getElementById('myBtn1').onclick = () => loadMy();
+
+// Fund
+document.getElementById('copyAddrBtn').onclick = () => copyText(document.getElementById('fundAddr').textContent, 'Address copied');
+document.getElementById('verifyBtn').onclick = async () => {
+  if (!currentPacket) return;
+  const btn = document.getElementById('verifyBtn');
+  busy(btn, true, 'Checking chain…');
+  try {
+    const d = await api('/api/rp/verify', { id: currentPacket.id, tokenContract: document.getElementById('tokenIn').value.trim() }, 90000);
+    currentPacket = { ...currentPacket, ...d.packet };
+    if (d.packet.status === 'active') {
+      document.getElementById('shareLinkBox').textContent = currentPacket.shareLink;
+      document.getElementById('shareSub').textContent = d.packet.total + ' ' + d.packet.tokenSymbol + ' in ' + d.packet.count + ' packets (' + d.packet.share + ' ' + d.packet.tokenSymbol + ' each). Share this link — friends claim free.';
+      showScreen('scrShare');
+      toast('Packet is live');
+    } else {
+      document.getElementById('fundNote').innerHTML = '<div class="' + (d.packet.status === 'needs_gas' ? 'warn' : 'good') + '">' + esc(d.note || 'Not funded yet.') + (d.gasNeededBnb ? ' Send about ' + esc(d.gasNeededBnb) + ' BNB to the same address.' : '') + '</div>';
+    }
+  } catch (e) { toast(e.message); } finally { busy(btn, false, 'I have sent it — verify'); }
+};
+
+// Share
+document.getElementById('copyLinkBtn').onclick = () => copyText(document.getElementById('shareLinkBox').textContent, 'Share link copied');
+document.getElementById('againBtn').onclick = () => showScreen('scrCreate');
+document.getElementById('myBtn2').onclick = () => loadMy();
+document.getElementById('nativeShareBtn').onclick = async () => {
+  const link = document.getElementById('shareLinkBox').textContent;
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Red Packet', text: 'Claim this red packet', url: link }); }
+    catch {}
+  } else {
+    copyText(link, 'Share link copied');
+  }
+};
+
+// Claim
+let claimCtx = null;
+async function openClaim(id, secret) {
+  claimCtx = { id, secret };
+  showScreen('scrClaim');
+  try {
+    const d = await api('/api/rp/packet?id=' + encodeURIComponent(id));
+    const p = d.packet;
+    document.getElementById('claimTitle').textContent = p.greeting || 'You got a red packet';
+    const coverImg = document.getElementById('claimCover');
+    coverImg.src = COVERS[p.cover] || COVERS.crimson;
+    coverImg.style.display = 'block';
+    const btn = document.getElementById('claimBtn');
+    if (p.status === 'active' && p.share) {
+      document.getElementById('claimAmt').textContent = p.share + ' ' + (p.tokenSymbol || '') + ' for you';
+      document.getElementById('claimSub').textContent = (p.count - p.claimed) + ' of ' + p.count + ' remaining · Paste your address — the packet pays you, gas included.';
+      btn.disabled = false;
+    } else if (p.status === 'done') {
+      document.getElementById('claimSub').textContent = 'All packets have been claimed.';
+      btn.disabled = true;
+    } else {
+      document.getElementById('claimSub').textContent = 'This packet is not live yet.';
+      btn.disabled = true;
+    }
+    document.getElementById('claimPwBox').style.display = p.needsPassword ? 'block' : 'none';
+  } catch (e) {
+    document.getElementById('claimSub').textContent = e.message;
+    document.getElementById('claimBtn').disabled = true;
+  }
+}
+document.getElementById('claimBtn').onclick = async () => {
+  if (!claimCtx) return;
+  const recipient = document.getElementById('claimAddr').value.trim();
+  if (!recipient) return toast('Enter your address');
+  const btn = document.getElementById('claimBtn');
+  busy(btn, true, 'Sending your packet…');
+  try {
+    const d = await api('/api/rp/claim', { id: claimCtx.id, secret: claimCtx.secret, recipient, password: document.getElementById('claimPw').value }, 90000);
+    document.getElementById('claimNote').innerHTML = '<div class="good">You got ' + esc(d.amount) + ' ' + esc(d.symbol || '') + (d.explorer ? ' <a href="' + esc(d.explorer) + '" target="_blank" rel="noopener">View transaction</a>' : '') + '</div>';
+    toast('Claimed free');
+  } catch (e) {
+    document.getElementById('claimNote').innerHTML = '<div class="warn">' + esc(e.message) + '</div>';
+  } finally { busy(btn, false, 'Claim'); }
+};
+
+// My packets
+async function loadMy() {
+  if (!currentUser) return showScreen('scrSignin');
+  showScreen('scrMy');
+  const el = document.getElementById('myList');
+  el.innerHTML = '<p class="note">Loading…</p>';
+  try {
+    const d = await api('/api/rp/my');
+    if (!d.packets.length) { el.innerHTML = '<p class="note">No packets yet.</p>'; return; }
+    el.innerHTML = d.packets.map(p => {
+      const expired = p.expiresAt && Date.now() > p.expiresAt;
+      const canRefund = p.status !== 'refunded' && p.status !== 'done' && (p.status !== 'active' || expired);
+      const amt = p.total ? esc(p.total) + ' ' + esc(p.tokenSymbol || '') + ' · ' : '';
+      return '<div class="packet-item">' +
+        '<h4>' + esc(p.greeting || 'Red packet') + '</h4>' +
+        '<div class="status' + (expired ? ' expired' : '') + '">' + esc(String(p.status).replace('_',' ')) + ' · ' + p.claimed + ' / ' + p.count + ' claimed' + (expired ? ' · Expired' : '') + '</div>' +
+        '<div class="status">' + amt + (p.share ? esc(p.share) + ' each' : 'not funded') + (p.expiresAt ? ' · Expires ' + new Date(p.expiresAt).toLocaleDateString() : '') + '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+        (p.shareLink ? '<button class="btn btn-outline" style="padding:6px 12px;font-size:13px;" data-copy="' + esc(p.shareLink) + '">Copy link</button>' : '') +
+        ((p.status === 'awaiting' || p.status === 'needs_gas') ? '<button class="btn btn-outline" style="padding:6px 12px;font-size:13px;" data-fund="' + esc(p.id) + '" data-addr="' + esc(p.address) + '" data-link="' + esc(p.shareLink || '') + '">Fund</button>' : '') +
+        (canRefund ? '<button class="btn btn-outline" style="padding:6px 12px;font-size:13px;" data-refund="' + esc(p.id) + '">Refund</button>' : '') +
+        '</div></div>';
+    }).join('');
+    el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copyText(b.dataset.copy, 'Share link copied'));
+    el.querySelectorAll('[data-fund]').forEach(b => b.onclick = () => {
+      currentPacket = { id: b.dataset.fund, address: b.dataset.addr, shareLink: b.dataset.link };
+      document.getElementById('fundAddr').textContent = currentPacket.address;
+      qrDraw(document.getElementById('qrCanvas'), currentPacket.address);
+      document.getElementById('fundNote').innerHTML = '';
+      showScreen('scrFund');
+    });
+    el.querySelectorAll('[data-refund]').forEach(b => b.onclick = async () => {
+      const to = prompt('Refund to which wallet address? (BNB Chain)');
+      if (!to) return;
+      b.disabled = true; b.textContent = 'Refunding…';
+      try { await api('/api/rp/refund', { id: b.dataset.refund, to: to.trim() }, 90000); toast('Refund sent'); loadMy(); }
+      catch (e) { toast(e.message); b.disabled = false; b.textContent = 'Refund'; }
+    });
+  } catch (e) { el.innerHTML = '<p class="note">' + esc(e.message) + '</p>'; }
+}
+document.getElementById('backCreateBtn').onclick = () => showScreen(currentUser ? 'scrCreate' : 'scrSignin');
+
+// Hash routing + boot
+function claimFromHash() {
+  const m = (location.hash || '').match(/^#p=([0-9a-f]{16})\.([0-9a-f]{32})$/);
+  return m ? [m[1], m[2]] : null;
+}
+window.addEventListener('hashchange', () => {
+  const c = claimFromHash();
+  if (c) openClaim(c[0], c[1]);
+});
+(async () => {
+  const hash = location.hash || '';
+  const claim = claimFromHash();
+  if (hash.startsWith('#signin=')) {
+    history.replaceState(null, '', location.pathname + location.search);
+    toast(hash === '#signin=ok' ? 'Signed in' : 'Google sign-in failed — try email code');
+  }
+  try { config = await api('/api/rp/config'); } catch {}
+  if (!config.google) {
+    document.getElementById('googleBtn').disabled = true;
+    document.getElementById('googleNote').style.display = 'block';
+  }
+  if (!config.create) document.getElementById('safeBanner').style.display = 'block';
+  await checkAuth();
+  if (claim) { openClaim(claim[0], claim[1]); return; }
+  showScreen(currentUser ? 'scrCreate' : 'scrSignin');
+  try {
+    const v = await (await fetch('/api/version', { cache: 'no-store' })).json();
+    if (v.build && v.build !== BUILD) location.replace('/?v=' + v.build);
+  } catch {}
+})();
+
+// Nav smooth
+document.querySelectorAll('nav a').forEach(a => {
+  a.onclick = (e) => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    showScreen('hero');
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+});
+</script>
+</body>
+</html>
